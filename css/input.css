@@ -1,1 +1,6 @@
 @import "tailwindcss";
+.logo {
+  background: linear-gradient(135deg, #2D4F3E, #84A98C, #C8D8C0);
+  background-clip: text;
+  color: transparent;
+}
