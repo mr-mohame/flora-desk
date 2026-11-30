@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="FloraStock, application de gestion de stock pour pépinières.">
+
+    <title>FloraStock | Tableau de bord</title>
+
+    <link rel="stylesheet" href="./css/output.css">
+    <script type="module" src="./js/main.js" defer></script>
+</head>
+
+<body class="min-h-screen bg-background text-text">
+    <!-- header -->
+    <header class="w-full border-b border-[#f1f5f9] bg-[#F8F5F0]">
+        <div
+            class="mx-auto flex max-w-7xl items-center justify-center gap-4 px-4 py-4 md:justify-between md:px-6 lg:px-8">
+            <!-- logo -->
+            <a href="#accueil" class="flex shrink-0 items-center gap-2">
+                <span class="logo text-3xl text-bold">
+                    FloraDesk
+                </span>
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- main  -->
+    <main class="mx-auto max-w-7xl space-y-8 px-4 py-6 md:px-6 lg:px-8">
+
+        <!-- Section des statistiques -->
+        <section id="statistiques">
+            <h2 class="mb-4 text-xl font-bold text-[#2D4F3E]">
+                Aperçu du stock
+            </h2>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <article class="rounded-xl bg-white p-5 shadow-sm">
+                    <p class="text-sm text-[#1F2421]">Total des plantes</p>
+                    <p id="total-plantes" class="mt-2 text-2xl font-bold text-[#C86D51]">0</p>
+                </article>
+
+                <article class="rounded-xl bg-white p-5 shadow-sm">
+                    <p class="text-sm text-[#1F2421]">Stock disponible</p>
+                    <p id="stock-disponible" class="mt-2 text-2xl font-bold text-[#C86D51]">0</p>
+                </article>
+
+                <article class="rounded-xl bg-white p-5 shadow-sm">
+                    <p class="text-sm text-[#1F2421]">Stock faible</p>
+                    <p id="stock-faible" class="mt-2 text-2xl font-bold text-[#C86D51]">0</p>
+                </article>
+                <article class="rounded-xl bg-white p-5 shadow-sm">
+                    <p class="text-sm text-[#1F2421]">Valeur totale du stock</p>
+                    <p id="valeur-stock" class="mt-2 text-2xl font-bold text-[#C86D51]">
+                        0 DH
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Section météo -->
+        <section id="meteo">
+            <h2 class="mb-4 text-xl font-bold text-[#2D4F3E]">
+                Meteo locale
+            </h2>
+
+            <article class="rounded-xl border border-[#84A98C4C] bg-white p-5 shadow-sm">
+
+                <!-- rechercher ville -->
+                <div class="flex flex-col gap-3 sm:flex-row">
+                    <input id="ville-recherche" type="text" placeholder="Entrez une ville..."
+                        class="w-full rounded-lg border border-[#84A98C] px-4 py-3 text-[#1F2421] outline-none" />
+
+                    <button id="btn-recherche-meteo" type="button"
+                        class="rounded-lg bg-[#2D4F3E] px-5 py-3 font-medium text-white hover:bg-[#84A98C]">
+                        Rechercher
+                    </button>
+                </div>
+
+                <!-- chargement -->
+                <p id="meteo-chargement" class="mt-4 hidden text-sm text-[#1F2421]" role="status">
+                    Chargement de la meteo...
+                </p>
+
+                <!-- msg Erreur -->
+                <p id="meteo-erreur" class="mt-4 hidden text-sm text-[#C86D51]" role="alert">
+
+                </p>
+
+                <!-- resultats meteo -->
+                <div id="meteo-resultats" class="mt-6 hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <p id="ville-meteo" class="font-semibold text-[#2D4F3E]"></p>
+
+                            <p id="description-meteo" class="font-sm text-[#1F2421]"></p>
+                        </div>
+
+                        <p id="temperateure" class="text-3xl font-bold text-[#C86D51]"></p>
+
+                    </div>
+
+                    <!-- information de meteo -->
+                    <div class="mt-5 grid grid-cols-1 gap-4 border-t border-[#84A98C4C] pt-4 sm:grid-cols-2">
+                        <div>
+                            <p class="text-sm text-[#1F2421]">Vitesse du vent</p>
+                            <p id="vent" class="font-semibold text-[#2D4F3E]"></p>
+                        </div>
+
+                        <div>
+                            <p class="text-sm text-[#1F2421]">Precipitations</p>
+                            <p id="precipitations" class="font-semibold text-[#2D4F3E]"></p>
+                        </div>
+                    </div>
+
+                    <!-- Recommandation pour les plantes -->
+                    <div class="mt-5 rounded-lg bg-[#84a98c4c] p-4">
+                        <h3 class="font-semibold text-[#2D4F3E]">
+                            Recommandation pour les plantes
+                        </h3>
+
+                        <p id="conseil-meteo" class="mt-2 text-sm text-[#1F2421]"></p>
+
+                    </div>
+                </div>
+            </article>
+        </section>
+
+
+        <!-- Section de recherche filtre et tri -->
+        <section id="gestion-plantes">
+
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-xl font-bold text-[#2D4F3E]">
+                    Gestion des plantes
+                </h2>
+
+                <button id="ajouter-plante" type="button"
+                    class="rounded-lg bg-[#2D4F3E] px-4 py-2 font-medium text-white hover:bg-[#84A98C]">
+                    Ajouter une plante
+                </button>
+            </div>
+
+            <!-- recherche -->
+            <div class="mx-auto mb-5 grid  grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <input id="recherche-plante" type="search" placeholder="Nom commun ou nom scientifique..."
+                    class="w-full rounded-lg border border-[#84A98C] bg-white px-4 py-3 text-[#1F2421]">
+                <button id="btn-recherche-plante" type="button"
+                    class="w-full rounded-lg bg-[#2D4F3E] px-5 py-3 font-medium text-white hover:bg-[#84A98C]">
+                    Rechercher
+                </button>
+
+                <!-- filter par categorie -->
+                <select id="filter-categorie"
+                    class="w-full rounded-lg border border-[#84A98C] bg-white px-4 py-3 text-[#1F2421]">
+                    <option value="">Toutes les catégories</option>
+                    <option value="interieur">Intérieur</option>
+                    <option value="aromatique">Aromatique</option>
+                    <option value="arbre-fruitier">Arbre fruitier</option>
+                    <option value="succulente">Succulente</option>
+                </select>
+
+                <!-- tri  -->
+                <select id="tri-plantes"
+                    class="w-full rounded-lg border border-[#84A98C] bg-white px-4 py-3 text-[#1F2421]">
+                    <option value="">Trier par</option>
+                    <option value="nom-asc">Nom : A → Z</option>
+                    <option value="nom-desc">Nom : Z → A</option>
+                    <option value="prix-asc">Prix : croissant</option>
+                    <option value="prix-desc">Prix : décroissant</option>
+                    <option value="quantite">Quantité : croissante</option>
+                </select>
+            </div>
+
+        </section>
+        <section>
+            <!-- Liste des plantes -->
+            <div id="liste-plantes"
+                class="mx-auto grid w-full max-w-none grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+                <!-- Cartes generes par JavaScript -->
+            </div>
+        </section>
+
+
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="border-t border-secondary/30 px-5 py-5 text-center text-sm text-gray-500">
+        © 2026 FloraStock — Gestion intelligente de pépinière.
+    </footer>
+
+    </div>
+
+    </div>
+
+</body>
+
+</html>

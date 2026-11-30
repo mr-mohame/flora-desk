@@ -1,1 +1,108 @@
 //affichage des cartes de plantes.
+export function creerCartePlante(plante) {
+
+    //cree la carte 
+
+    const carte = document.createElement("article");
+    carte.className = "w-full min-w-0 overflow-hidden rounded-xl bg-white shadow-sm";
+    carte.dataset.id = plante.id;
+
+    // img
+    const image = document.createElement("img");
+    image.src = plante.image;
+    image.alt = plante.name;
+    image.className = "block h-48 w-full object-cover"
+    image.loading = "lazy"
+
+    // contenu de la carte
+    const contenu = document.createElement("div");
+    contenu.className = "space-y-4 p-4";
+
+    // nom de la plante
+    const nom = document.createElement("h3");
+    nom.textContent = plante.name;
+    nom.className = "text-lg font-bold text-[#2D4F3E]";
+
+    // nom scientifique
+    const nomScientifique = document.createElement("p");
+    nomScientifique.textContent = plante.scientificName;
+    nomScientifique.className = "text-sm italic text-gray-500";
+
+    // categorie
+    const categorie = document.createElement("span");
+    categorie.textContent = plante.category;
+    categorie.className = "text-sm text-[#84A98C]";
+
+    // informations sur les plante
+    const details = document.createElement("div");
+    details.className = "space-y-2 border-t pt-3";
+
+    // exposition
+    const exposition = document.createElement("p");
+    exposition.className = "flex justify-between text-sm";
+    exposition.textContent = "Exposition : " + plante.exposition;
+
+    // arrosage
+    const arrosage = document.createElement("p");
+    arrosage.className = "flex justify-between text-sm";
+    arrosage.textContent = "Arrosage : " + plante.watering;
+
+    // quantité
+    const quantite = document.createElement("p");
+    quantite.className = "flex justify-between text-sm font-semibold text-[#2D4F3E]";
+    quantite.textContent = "Quantité : " + plante.quantity;
+
+    // prix
+    const prix = document.createElement("p");
+    prix.className = "flex justify-between text-sm font-semibold text-[#2D4F3E]";
+    prix.textContent = "Prix unitaire : " + plante.price + " DH";
+
+    // Ajouter les informations
+    details.append(exposition, arrosage, quantite, prix);
+
+    // boutons
+    const actions = document.createElement("div");
+    actions.className = "flex gap-2";
+
+    const boutonModifier = document.createElement("button");
+    boutonModifier.type = "button";
+    boutonModifier.textContent = "Modifier";
+    boutonModifier.className = "flex-1 rounded-lg border border-[#2D4F3E] py-2 text-sm text-[#2D4F3E]";
+
+    const boutonSupprimer = document.createElement("button");
+    boutonSupprimer.type = "button";
+    boutonSupprimer.textContent = "Supprimer";
+    boutonSupprimer.className = "flex-1 rounded-lg bg-[#C86D51] py-2 text-sm text-white";
+
+    actions.append(boutonModifier, boutonSupprimer);
+
+    // assembler la carte
+    contenu.append(nom, nomScientifique, categorie, details, actions);
+
+    carte.append(image, contenu);
+
+    return carte;
+
+}
+
+// fonction qui afficher la carte de recette 
+export function afficherPlantes(plantes) {
+
+    // recuperer le conteneur des carte 
+    const liste = document.getElementById("liste-plantes");
+
+    // vider le conteneur avnat ajouter les carte 
+
+    liste.replaceChildren();
+
+    // parcourir le tableau
+    plantes.forEach(plante => {
+        // cree une carte pour chaque plante
+        const carte = creerCartePlante(plante);
+
+        /// ajouter la carte dans le conteneur 
+        liste.appendChild(carte);
+
+    });
+
+}
