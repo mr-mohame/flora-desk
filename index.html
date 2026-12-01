@@ -147,8 +147,97 @@
                 </button>
             </div>
 
+            <!-- =============== formulaire d'ajout d'une plante ======================================================================================= -->
+            <form id="form-ajout-plante"
+                class="hidden mb-6 rounded-xl border border-[#84A98C4C] bg-white p-5 shadow-sm">
+
+                <h3 class="mb-5 text-lg font-bold text-[#2D4F3E]">
+                    Ajouter une nouvelle plante
+                </h3>
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                        <label for="nom-plante" class="mb-2 block text-sm font-medium text-[#1F2421]">
+                            Nom
+                        </label>
+
+                        <input type="text" id="nom-plante" name="nom" placeholder="Ex : Menthe Verte" required
+                            class="w-full rounded-lg border border-[#84A98C] px-4 py-3 outline-none focus:border-[#2D4F3E]">
+                    </div>
+                    <div>
+                        <label for="categorie-plante" class="mb-2 block text-sm font-medium text-[#1F2421]">
+                            Catégorie
+                        </label>
+
+                        <select id="categorie-plante" name="category" required
+                            class="w-full rounded-lg border border-[#84A98C] bg-white px-4 py-3 outline-none focus:border-[#2D4F3E]">
+                            <option value="">Choisir une catégorie</option>
+                            <option value="interieur">Intérieur</option>
+                            <option value="aromatique">Aromatique</option>
+                            <option value="arbre-fruitier">Arbre fruitier</option>
+                            <option value="succulente">Succulente</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="exposition-plante" class="mb-2 block text-sm font-medium text-[#1F2421]">
+                            Exposition
+                        </label>
+
+                        <select id="exposition-plante" name="exposition" required
+                            class="w-full rounded-lg border border-[#84A98C] bg-white px-4 py-3 outline-none focus:border-[#2D4F3E]">
+                            <option value="">Choisir une exposition</option>
+                            <option value="Soleil">Soleil</option>
+                            <option value="Mi-ombre">Mi-ombre</option>
+                            <option value="Ombre">Ombre</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="quantite-plante" class="mb-2 block text-sm font-medium text-[#1F2421]">
+                            Quantité
+                        </label>
+
+                        <input type="number" id="quantite-plante" name="quantity" placeholder="Ex : 46" min="0" step="1"
+                            required
+                            class="w-full rounded-lg border border-[#84A98C] px-4 py-3 outline-none focus:border-[#2D4F3E]">
+                    </div>
+
+                    <div>
+                        <label for="prix-plante" class="mb-2 block text-sm font-medium text-[#1F2421]">
+                            Prix unitaire (DH)
+                        </label>
+
+                        <input type="number" id="prix-plante" name="price" placeholder="Ex : 15" min="0" step="0.01"
+                            required
+                            class="w-full rounded-lg border border-[#84A98C] px-4 py-3 outline-none focus:border-[#2D4F3E]">
+                    </div>
+
+                    <div>
+                        <label for="image-plante" class="mb-2 block text-sm font-medium text-[#1F2421]">
+                            URL image
+                            <span class="text-gray-400">(Optionnelle)</span>
+                        </label>
+
+                        <input type="url" id="image-plante" name="image" placeholder="https://exemple.com/image.jpg"
+                            class="w-full rounded-lg border border-[#84A98C] px-4 py-3 outline-none focus:border-[#2D4F3E]">
+                    </div>
+
+                </div>
+
+                <div class="mt-5 flex justify-end">
+                    <button type="submit"
+                        class="w-full rounded-lg bg-[#2D4F3E] px-6 py-3 font-medium text-white transition hover:bg-[#84A98C]">
+                        Ajouter la plante
+                    </button>
+                </div>
+
+            </form>
+            <!-- ============================================================================================================= -->
+
+
             <!-- recherche -->
-            <div class="mx-auto mb-5 grid  grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="mx-auto mt-5 mb-5 grid  grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 <input id="recherche-plante" type="search" placeholder="Nom commun ou nom scientifique..."
                     class="w-full rounded-lg border border-[#84A98C] bg-white px-4 py-3 text-[#1F2421]">
                 <button id="btn-recherche-plante" type="button"
