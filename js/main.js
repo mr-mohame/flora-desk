@@ -1,4 +1,4 @@
-import { afficherPlantes } from "./ui/afficherPlantes.js";
+import { afficherPlantes} from "./ui/afficherPlantes.js";
 import { validerNom, validerCategorie, validerExposition, validerQuantite, validerPrix, validerUrlImg } from "./utils/validation.js";
 // Tableau qui contient toutes les plantes
 let toutesLesPlantes = [];
@@ -53,9 +53,12 @@ formulaire.addEventListener("submit", function (event) {
     }
 
     toutesLesPlantes.push(nouveuxPlante);
+
     // console.log(toutesLesPlantes);
+
     // afficher l'actuale plantes
     afficherPlantes(toutesLesPlantes);
+
     // Vider les champs du formulaire
     formulaire.reset();
 

@@ -84,9 +84,11 @@ export function creerCartePlante(plante) {
     return carte;
 
 }
-
+let limiteAffichage = 12;
 // fonction qui afficher la carte de recette 
 export function afficherPlantes(plantes) {
+
+
 
     // recuperer le conteneur des carte 
     const liste = document.getElementById("liste-plantes");
@@ -95,14 +97,18 @@ export function afficherPlantes(plantes) {
 
     liste.replaceChildren();
 
+    // limiteAffichage = Math.max(12, plantes.length);
+
     // parcourir le tableau
     plantes.forEach(plante => {
-        // cree une carte pour chaque plante
         const carte = creerCartePlante(plante);
-
-        /// ajouter la carte dans le conteneur 
         liste.appendChild(carte);
-
     });
 
+
+}
+// Augmenter la limite après l'ajout
+export function augmenterLimite() {
+    limiteAffichage++;
+    console.log("Nouvelle limite :", limiteAffichage);
 }
