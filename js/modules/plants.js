@@ -1,19 +1,19 @@
-import { validerNom, validerCategorie, validerExposition, validerQuantite, validerPrix, validerUrlImg} from "../utils/validation.js";
+import { validerNom, validerCategorie, validerExposition, validerQuantite, validerPrix, validerUrlImg } from "../utils/validation.js";
 
 //============ ajout ==============================================================================
 export function ajouterPlante() {
     // logique d'ajout
 
-     // recuperer le bouton et le formulaire
+    // recuperer le bouton et le formulaire
     const boutonAjouter = document.getElementById("ajouter-plante");
     const formulaire = document.getElementById("form-ajout-plante");
 
     // Afficher ou cacher le formulaire
     boutonAjouter.addEventListener("click", () => {
         formulaire.classList.toggle("hidden");
-    
+
     });
-    
+
     formulaire.addEventListener("submit", function (event) {
         event.preventDefault();
         // console.log("formulaire env");
@@ -33,7 +33,7 @@ export function ajouterPlante() {
             // console.log("invalides");
             return;
         }
-    
+
         // ajouter la plante au tablaeux
         const nouveuxPlante = {
             id: Date.now(),
@@ -46,16 +46,16 @@ export function ajouterPlante() {
             price: Number(prix),
             image: image
         }
-    
+
         toutesLesPlantes.push(nouveuxPlante);
         // console.log(toutesLesPlantes);
-    
+
         // afficher l'actuale plantes
         afficherPlantes(toutesLesPlantes);
-    
+
         // Vider les champs du formulaire
         formulaire.reset();
-    
+
     })
 }
 //============ modification ==============================================================================
@@ -64,13 +64,13 @@ export function modifierPlante(toutesLesPlantes, afficherPlantes) {
 
     // logique de modification
     const liste = document.getElementById("liste-plantes");
-    
+
     const formulaireModification = document.getElementById("form-modification");
-    
+
     const annulerModification = document.getElementById("annuler-modification")
-    
+
     const enregistrerModification = document.getElementById("enregistrer-modification")
-    
+
     // preremplaire le formulaire
     const sectionModification = document.getElementById("section-modification");
     const quantiteFrom = document.getElementById("modification-quantite")
@@ -79,69 +79,69 @@ export function modifierPlante(toutesLesPlantes, afficherPlantes) {
 
     // Stocker la plante a modifier
     let planteModification = null;
-    
+
     // console.log(formulaireModification);
-    
-    
+
+
     liste.addEventListener("click", function (event) {
         const btn = event.target.closest("button");
         // console.log(btn);
-    
+
         // verifie le btn 
         if (!btn || btn.textContent !== "Modifier") {
             return;
         }
         const carte = btn.closest("article");
         const id = carte.dataset.id;
-    
+
         const plante = toutesLesPlantes.find(
             plante => String(plante.id) === id
         );
         if (!plante) {
             console.log(("plante introuvable"));
             return;
-    
+
         }
         planteModification = plante;
         // console.log(planteModification)
         sectionModification.classList.remove("hidden");
-    
-    
+
+
         quantiteFrom.value = planteModification.quantity;
         prixForm.value = planteModification.price;
         categorieForm.value = planteModification.category;
-    
-    
+
+
     })
-    
-    
-    
+
+
+
     // la btn annuler sur la formulaire preremplire
     annulerModification.addEventListener("click", function () {
         sectionModification.classList.add("hidden")
     })
-    
-    
-    
+
+
+
     formulaireModification.addEventListener("submit", function (event) {
         event.preventDefault();
         // console.log("Submit modification fonctionne !");
-    
-    
+
+
         if (!validerPrix(prixForm.value) || !validerCategorie(categorieForm.value) ||
             !validerQuantite(quantiteFrom.value)) {
             return false
         }
-    
+
         planteModification.quantity = Number(quantiteFrom.value);
         planteModification.price = Number(prixForm.value);
         planteModification.category = categorieForm.value;
-    
-    
+
+
         afficherPlantes(toutesLesPlantes);
-    
+
         formulaireModification.reset();
-    
+
         formulaireModification.parentElement.classList.add("hidden")
     })
 }
@@ -156,13 +156,13 @@ export function supprimerPlante(toutesLesPlantes, afficherPlantes) {
     const confirmer = document.getElementById("confirmer-suppression");
 
     let planteASupprimer = null;
-    liste.addEventListener("click", function(event){
+    liste.addEventListener("click", function (event) {
         const btn = event.target.closest("button")
-        if(!btn || btn.textContent !== "Supprimer"){
+        if (!btn || btn.textContent !== "Supprimer") {
             return;
         }
         const carte = btn.closest("article");
-        if(!carte) return;
+        if (!carte) return;
 
         const id = carte.dataset.id
 
@@ -170,14 +170,13 @@ export function supprimerPlante(toutesLesPlantes, afficherPlantes) {
         const plante = toutesLesPlantes.find(
             plante => String(plante.id) === id
         );
-        if(!plante){
+        if (!plante) {
             console.log("plante introuvable");
             return;
         }
 
-        console.log(plante);
-        
-        
+        // console.log(plante);
+
         planteASupprimer = plante
         // console.log(`ok : ${planteASupprimer}`)
 
@@ -191,16 +190,16 @@ export function supprimerPlante(toutesLesPlantes, afficherPlantes) {
     })
 
     // btn de confirmation de supprission 
-    confirmer.addEventListener("click", function(){
-        toutesLesPlantes= toutesLesPlantes.filter(
+    confirmer.addEventListener("click", function () {
+        toutesLesPlantes = toutesLesPlantes.filter(
             plante => plante.id !== planteASupprimer.id
         )
         afficherPlantes(toutesLesPlantes);
 
         popup.classList.add("hidden");
 
-        // Vider la plante selectionnee
-    planteASupprimer = null;
+        // Vide la plante selectionnee
+        planteASupprimer = null;
 
     })
 
