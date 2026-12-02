@@ -1,6 +1,6 @@
 import { afficherPlantes } from "./ui/afficherPlantes.js";
 import { chargerPlantes } from './api/plantsApi.js';
-import {ajouterPlante, modifierPlante} from './modules/plants.js';
+import {ajouterPlante, modifierPlante, supprimerPlante} from './modules/plants.js';
 // Tableau qui contient toutes les plantes
 let toutesLesPlantes = [];
 // charge les plantes 
@@ -14,6 +14,8 @@ async function initialPlantes(){
         ajouterPlante(toutesLesPlantes, afficherPlantes);
 
         modifierPlante(toutesLesPlantes, afficherPlantes)
+
+        supprimerPlante(toutesLesPlantes, afficherPlantes)
     }catch(erreur){
         console.log(erreur);
         
