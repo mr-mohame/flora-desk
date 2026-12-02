@@ -182,9 +182,27 @@ export function supprimerPlante(toutesLesPlantes, afficherPlantes) {
         // console.log(`ok : ${planteASupprimer}`)
 
         popup.classList.remove("hidden")
-        // popup.classList.add("flex")
-        
+        popup.classList.add("flex")
+    })
+
+    // btn annuler sur le popup de confirmer
+    annuler.addEventListener("click", function () {
+        popup.classList.add("hidden")
+    })
+
+    // btn de confirmation de supprission 
+    confirmer.addEventListener("click", function(){
+        toutesLesPlantes= toutesLesPlantes.filter(
+            plante => plante.id !== planteASupprimer.id
+        )
+        afficherPlantes(toutesLesPlantes);
+
+        popup.classList.add("hidden");
+
+        // Vider la plante selectionnee
+    planteASupprimer = null;
 
     })
+
 
 }
