@@ -148,6 +148,43 @@ export function modifierPlante(toutesLesPlantes, afficherPlantes) {
 
 //============ suppression ==============================================================================
 
-// export function supprimerPlante() {
-//     // logique de suppression
-// }
+export function supprimerPlante(toutesLesPlantes, afficherPlantes) {
+    // logique de suppression
+    const liste = document.getElementById("liste-plantes");
+    const popup = document.getElementById("popup-supprimer");
+    const annuler = document.getElementById("annuler-suppression");
+    const confirmer = document.getElementById("confirmer-suppression");
+
+    let planteASupprimer = null;
+    liste.addEventListener("click", function(event){
+        const btn = event.target.closest("button")
+        if(!btn || btn.textContent !== "Supprimer"){
+            return;
+        }
+        const carte = btn.closest("article");
+        if(!carte) return;
+
+        const id = carte.dataset.id
+
+        // console.log(carte, id);
+        const plante = toutesLesPlantes.find(
+            plante => String(plante.id) === id
+        );
+        if(!plante){
+            console.log("plante introuvable");
+            return;
+        }
+
+        console.log(plante);
+        
+        
+        planteASupprimer = plante
+        // console.log(`ok : ${planteASupprimer}`)
+
+        popup.classList.remove("hidden")
+        // popup.classList.add("flex")
+        
+
+    })
+
+}
