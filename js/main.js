@@ -57,8 +57,10 @@ formulaire.addEventListener("submit", function (event) {
 
     toutesLesPlantes.push(nouveuxPlante);
     // console.log(toutesLesPlantes);
+
     // afficher l'actuale plantes
     afficherPlantes(toutesLesPlantes);
+
     // Vider les champs du formulaire
     formulaire.reset();
 
@@ -67,11 +69,19 @@ formulaire.addEventListener("submit", function (event) {
 //=================
 const liste = document.getElementById("liste-plantes");
 
-const formulaireModification = document.getElementById("section-modification");
+const formulaireModification = document.getElementById("form-modification");
 
 const annulerModification = document.getElementById("annuler-modification")
 
-console.log(formulaireModification);
+const enregistrerModification = document.getElementById("enregistrer-modification")
+
+// preremplaire le formulaire
+const sectionModification = document.getElementById("section-modification");
+const quantiteFrom = document.getElementById("modification-quantite")
+const prixForm = document.getElementById("modification-prix")
+const categorieForm = document.getElementById("modification-categorie")
+
+// console.log(formulaireModification);
 
 
 liste.addEventListener("click", function (event) {
@@ -95,12 +105,45 @@ liste.addEventListener("click", function (event) {
     }
     planteModification = plante;
     console.log(planteModification)
-    formulaireModification.classList.remove("hidden")
+    sectionModification.classList.remove("hidden");
+
+
+    quantiteFrom.value = planteModification.quantity;
+    prixForm.value = planteModification.price;
+    categorieForm.value = planteModification.category;
+
+
 })
+
+
 
 // la btn annuler sur la formulaire preremplire
 annulerModification.addEventListener("click", function () {
     formulaireModification.classList.add("hidden")
+})
+
+
+
+formulaireModification.addEventListener("submit", function (event) {
+    event.preventDefault();
+    // console.log("Submit modification fonctionne !");
+
+
+    if (!validerPrix(prixForm.value) || !validerCategorie(categorieForm.value) ||
+        !validerQuantite(quantiteFrom.value)) {
+        return false
+    }
+
+    planteModification.quantity = Number(quantiteFrom.value);
+    planteModification.price = Number(prixForm.value);
+    planteModification.category = categorieForm.value;
+
+
+    afficherPlantes(toutesLesPlantes);
+
+    formulaireModification.reset();
+
+    formulaireModification.parentElement.classList.add("hidden")
 })
 
 
