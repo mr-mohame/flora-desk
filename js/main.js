@@ -2,6 +2,9 @@ import { afficherPlantes } from "./ui/afficherPlantes.js";
 import { validerNom, validerCategorie, validerExposition, validerQuantite, validerPrix, validerUrlImg } from "./utils/validation.js";
 // Tableau qui contient toutes les plantes
 let toutesLesPlantes = [];
+
+let planteModification = null;
+
 // recuperer le bouton et le formulaire
 const boutonAjouter = document.getElementById("ajouter-plante");
 const formulaire = document.getElementById("form-ajout-plante");
@@ -60,6 +63,46 @@ formulaire.addEventListener("submit", function (event) {
     formulaire.reset();
 
 })
+
+//=================
+const liste = document.getElementById("liste-plantes");
+
+const formulaireModification = document.getElementById("section-modification");
+
+const annulerModification = document.getElementById("annuler-modification")
+
+console.log(formulaireModification);
+
+
+liste.addEventListener("click", function (event) {
+    const btn = event.target.closest("button");
+    // console.log(btn);
+
+    // verifie le btn 
+    if (!btn || btn.textContent !== "Modifier") {
+        return;
+    }
+    const carte = btn.closest("article");
+    const id = carte.dataset.id;
+
+    const plante = toutesLesPlantes.find(
+        plante => String(plante.id) === id
+    );
+    if (!plante) {
+        console.log(("plante introuvable"));
+        return;
+
+    }
+    planteModification = plante;
+    console.log(planteModification)
+    formulaireModification.classList.remove("hidden")
+})
+
+// la btn annuler sur la formulaire preremplire
+annulerModification.addEventListener("click", function () {
+    formulaireModification.classList.add("hidden")
+})
+
 
 // charge les plantes 
 

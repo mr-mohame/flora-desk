@@ -67,12 +67,12 @@ export function creerCartePlante(plante) {
     const boutonModifier = document.createElement("button");
     boutonModifier.type = "button";
     boutonModifier.textContent = "Modifier";
-    boutonModifier.className = "flex-1 rounded-lg border border-[#2D4F3E] py-2 text-sm text-[#2D4F3E]";
+    boutonModifier.className = "flex-1 rounded-lg border border-[#2D4F3E] py-2 text-sm text-[#2D4F3E] hover:bg-gray-300 cursor-pointer";
 
     const boutonSupprimer = document.createElement("button");
     boutonSupprimer.type = "button";
     boutonSupprimer.textContent = "Supprimer";
-    boutonSupprimer.className = "flex-1 rounded-lg bg-[#C86D51] py-2 text-sm text-white";
+    boutonSupprimer.className = "flex-1 rounded-lg bg-[#C86D51] py-2 text-sm text-white cursor-pointer";
 
     actions.append(boutonModifier, boutonSupprimer);
 
