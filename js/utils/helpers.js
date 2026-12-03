@@ -1,24 +1,24 @@
 import { WEATHER_CODES } from '../../assets/icons.js';
-//fonctions utilitaires.
+//fonctions pour obtenir les conseil  meteo.
 
 export function obtenirConseilMeteo(donnees) {
 
     if (donnees.precipitation > 0) {
-        return "Des précipitations sont en cours. Vérifiez l'humidité du sol avant d'arroser.";
+        return "il pleut. verifiez le sol avant d'arroser.";
 
     } else if (donnees.temperature_2m >= 30) {
-        return "Température élevée. Vérifiez régulièrement l'humidité du sol.";
+        return "il fait chaud. verifiez si les plantes ont besoin d'eau.";
 
     } else if (donnees.wind_speed_10m >= 30) {
-        return "Vent fort. Protégez les plantes fragiles.";
+        return "il y a beaucoup de vent faites attention aux plantes.";
 
     } else {
-        return "Conditions modérées. Vérifiez l'humidité du sol avant d'arroser.";
+        return "le temps est normal verifiez le sol avant d'arroser.";
     }
 }
 
 
-//
+// description meteo 
 
 export function obtenirDescriptionMeteo(codeMeteo) {
 
