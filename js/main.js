@@ -1,6 +1,6 @@
 import { afficherPlantes } from "./ui/afficherPlantes.js";
 import { chargerPlantes } from './api/plantsApi.js';
-import { afficherNombreReferences, affichageStockDisponible } from "./ui/afficherTableauDeBord.js";
+import { afficherNombreReferences, affichageStockDisponible, afficherValeurTotalStock } from "./ui/afficherTableauDeBord.js";
 import {ajouterPlante, modifierPlante, supprimerPlante} from './modules/plants.js';
 // Tableau qui contient toutes les plantes
 let toutesLesPlantes = [];
@@ -15,6 +15,8 @@ async function initialPlantes(){
         afficherNombreReferences(toutesLesPlantes)
 
         affichageStockDisponible(toutesLesPlantes)
+
+        afficherValeurTotalStock(toutesLesPlantes)
 
         ajouterPlante(toutesLesPlantes, afficherPlantes);
 

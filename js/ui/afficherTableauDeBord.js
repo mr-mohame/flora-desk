@@ -16,3 +16,12 @@ export function affichageStockDisponible(toutesLesPlantes){
 
     },0);
 }
+
+// calcule la valeur de stock total 
+
+export function afficherValeurTotalStock(toutesLesPlantes){
+    let valeurstock = document.getElementById("valeur-stock");
+    valeurstock.textContent = toutesLesPlantes.reduce((pro, plante)=>{
+        return pro + (plante.quantity * plante.price)
+    },0)
+}
