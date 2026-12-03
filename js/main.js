@@ -4,6 +4,7 @@ import { afficherNombreReferences, affichageStockDisponible, afficherValeurTotal
 import {ajouterPlante, modifierPlante, supprimerPlante} from './modules/plants.js';
 import {initialiserMeteo} from '../js/modules/weather.js';
 import { recherchePlante } from './modules/search.js'
+import { filterParCategorie } from './modules/filters.js'
 // Tableau qui contient toutes les plantes
 let toutesLesPlantes = [];
 // charge les plantes 
@@ -25,6 +26,8 @@ async function initialPlantes(){
         initialiserMeteo();
 
         recherchePlante(toutesLesPlantes)
+
+        filterParCategorie(toutesLesPlantes)
 
         ajouterPlante(toutesLesPlantes, afficherPlantes);
 
