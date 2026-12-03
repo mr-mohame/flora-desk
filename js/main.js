@@ -2,6 +2,7 @@ import { afficherPlantes } from "./ui/afficherPlantes.js";
 import { chargerPlantes } from './api/plantsApi.js';
 import { afficherNombreReferences, affichageStockDisponible, afficherValeurTotalStock, afficherStockFaible } from "./ui/afficherTableauDeBord.js";
 import {ajouterPlante, modifierPlante, supprimerPlante} from './modules/plants.js';
+import {initialiserMeteo} from '../js/modules/weather.js';
 // Tableau qui contient toutes les plantes
 let toutesLesPlantes = [];
 // charge les plantes 
@@ -19,6 +20,8 @@ async function initialPlantes(){
         afficherValeurTotalStock(toutesLesPlantes)
 
         afficherStockFaible(toutesLesPlantes)
+        
+        initialiserMeteo();
 
         ajouterPlante(toutesLesPlantes, afficherPlantes);
 
