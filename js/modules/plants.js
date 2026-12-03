@@ -1,5 +1,5 @@
 import { validerNom, validerCategorie, validerExposition, validerQuantite, validerPrix, validerUrlImg } from "../utils/validation.js";
-import {afficherNombreReferences }from "../ui/afficherTableauDeBord.js"
+import {afficherNombreReferences, affichageStockDisponible }from "../ui/afficherTableauDeBord.js"
 
 //============ ajout ==============================================================================
 export function ajouterPlante(toutesLesPlantes, afficherPlantes) {
@@ -52,6 +52,8 @@ export function ajouterPlante(toutesLesPlantes, afficherPlantes) {
         // console.log(toutesLesPlantes);
 
         afficherNombreReferences(toutesLesPlantes)
+
+        affichageStockDisponible(toutesLesPlantes);
 
         // afficher l'actuale plantes
         afficherPlantes(toutesLesPlantes);
@@ -143,6 +145,8 @@ export function modifierPlante(toutesLesPlantes, afficherPlantes) {
 
         afficherPlantes(toutesLesPlantes);
 
+        affichageStockDisponible(toutesLesPlantes);
+
         formulaireModification.reset();
 
         formulaireModification.parentElement.classList.add("hidden")
@@ -198,6 +202,10 @@ export function supprimerPlante(toutesLesPlantes, afficherPlantes) {
             plante => plante.id !== planteASupprimer.id
         )
         afficherPlantes(toutesLesPlantes);
+
+        afficherNombreReferences(toutesLesPlantes)
+
+        affichageStockDisponible(toutesLesPlantes);
 
         popup.classList.add("hidden");
 
