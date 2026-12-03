@@ -1,4 +1,5 @@
 import { validerNom, validerCategorie, validerExposition, validerQuantite, validerPrix, validerUrlImg } from "../utils/validation.js";
+import {afficherNombreReferences }from "../ui/afficherTableauDeBord.js"
 
 //============ ajout ==============================================================================
 export function ajouterPlante(toutesLesPlantes, afficherPlantes) {
@@ -49,6 +50,8 @@ export function ajouterPlante(toutesLesPlantes, afficherPlantes) {
 
         toutesLesPlantes.unshift(nouveuxPlante);
         // console.log(toutesLesPlantes);
+
+        afficherNombreReferences(toutesLesPlantes)
 
         // afficher l'actuale plantes
         afficherPlantes(toutesLesPlantes);
