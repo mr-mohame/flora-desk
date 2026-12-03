@@ -31,6 +31,15 @@ export function afficherValeurTotalStock(toutesLesPlantes) {
 }
 
 // calcule le stock faible
+export function afficherStockFaible(toutesLesPlantes){
+    let stockFailbe = document.getElementById("stock-faible");
+    stockFailbe.textContent = toutesLesPlantes.reduce((acc, plante) =>{
+        if(plante.quantity > 0 && plante.quantity <= 5 ){
+            return acc + 1;
+        }
+         return acc;
+    },0)
+}
 
 export function afficherPlantesStockFaible(toutesLesPlantes, statut){
     return toutesLesPlantes.filter(plante => {

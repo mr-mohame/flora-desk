@@ -1,5 +1,5 @@
 import { validerNom, validerCategorie, validerExposition, validerQuantite, validerPrix, validerUrlImg } from "../utils/validation.js";
-import { afficherNombreReferences, affichageStockDisponible, afficherValeurTotalStock } from "../ui/afficherTableauDeBord.js"
+import { afficherNombreReferences, affichageStockDisponible, afficherValeurTotalStock, afficherStockFaible } from "../ui/afficherTableauDeBord.js"
 
 //============ ajout ==============================================================================
 export function ajouterPlante(toutesLesPlantes, afficherPlantes) {
@@ -99,6 +99,8 @@ export function ajouterPlante(toutesLesPlantes, afficherPlantes) {
 
         afficherValeurTotalStock(toutesLesPlantes)
 
+        afficherStockFaible(toutesLesPlantes)
+
         // afficher l'actuale plantes
         afficherPlantes(toutesLesPlantes);
 
@@ -193,6 +195,8 @@ export function modifierPlante(toutesLesPlantes, afficherPlantes) {
 
         afficherValeurTotalStock(toutesLesPlantes)
 
+        afficherStockFaible(toutesLesPlantes)
+
         formulaireModification.reset();
 
         formulaireModification.parentElement.classList.add("hidden")
@@ -254,6 +258,8 @@ export function supprimerPlante(toutesLesPlantes, afficherPlantes) {
         affichageStockDisponible(toutesLesPlantes);
 
         afficherValeurTotalStock(toutesLesPlantes)
+
+        afficherStockFaible(toutesLesPlantes)
 
         popup.classList.add("hidden");
 

@@ -20,9 +20,11 @@
             class="mx-auto flex max-w-7xl items-center justify-center gap-4 px-4 py-4 md:justify-between md:px-6 lg:px-8">
             <!-- logo -->
             <a href="#accueil" class="flex shrink-0 items-center gap-2">
-                <span class="logo text-3xl text-bold">
-                    FloraDesk
-                </span>
+                <span class="text-3xl text-[#4c9563]">✿</span>
+                <div>
+                    <h2 class="text-[22px] font-bold leading-none text-[#244b35]">FloraDesk</h2>
+                    <p class="mt-1 text-[10px] font-medium tracking-widest text-[#84A98C]">GESTION BOTANIQUE</p>
+                </div>
             </a>
 
         </div>
@@ -32,32 +34,102 @@
     <!-- main  -->
     <main class="mx-auto max-w-7xl space-y-8 px-4 py-6 md:px-6 lg:px-8">
 
+        <section class="relative isolate overflow-hidden rounded-3xl bg-[#244b35] shadow-lg">
+            <img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=1600&auto=format&fit=crop&q=85"
+                alt="Collection de plantes vertes dans un intérieur lumineux"
+                class="absolute inset-0 -z-20 h-full w-full object-cover">
+
+            <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#183925]/95 via-[#183925]/75 to-[#183925]/20">
+            </div>
+
+            <div class="grid min-h-[250px] items-center gap-6 p-6 sm:p-9 lg:grid-cols-[1.3fr_.7fr] lg:p-12">
+                <div class="max-w-2xl">
+                    <span
+                        class="inline-flex rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wide text-[#e1f0e3]">
+                        VOTRE ESPACE BOTANIQUE
+                    </span>
+
+                    <h1 class="mt-4 text-3xl font-bold leading-tight text-white sm:text-4xl">
+                        Prenez soin de votre pépinière.
+                    </h1>
+
+                    <p class="mt-3 max-w-xl text-sm leading-6 text-white/85 sm:text-base">
+                        Suivez vos plantes, surveillez votre stock et gardez toutes vos informations au même endroit.
+                    </p>
+
+                    <a href="#gestion-plantes"
+                        class="mt-6 inline-flex items-center rounded-lg bg-white px-5 py-3 text-sm font-bold text-[#244b35] shadow-sm transition hover:bg-[#eaf3ec]">
+                        Gérer mes plantes <span class="ml-2">→</span>
+                    </a>
+                </div>
+        </section>
+
         <!-- Section des statistiques -->
 
-        <div class="relative isolate overflow-hidden rounded-2xl bg-cover bg-center bg-no-repeat p-4 sm:p-6 lg:p-8" style="background-image:url('./assets/img/plants.webp') ;">
-            
+        <div class="relative isolate overflow-hidden rounded-2xl bg-cover bg-center bg-no-repeat p-4 sm:p-6 lg:p-8"
+            style="background-image:url('./assets/img/plants.webp') ;">
+
             <section id="statistiques">
                 <h2 class="mb-4 text-xl font-bold text-[#2D4F3E]">
                     Aperçu du stock
                 </h2>
 
-                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-2">
                     <article class="rounded-xl bg-white p-5 shadow-sm">
-                        <p class="text-sm font-bold text-[#1F2421]">Total des plantes</p>
+
+                        <div class="flex items-center gap-3">
+                            <span
+                                class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e9f4eb] text-xl text-[#3c8552]">
+                                ♧
+                            </span>
+
+                            <p class="text-sm font-bold text-[#1F2421]">
+                                Total des plantes
+                            </p>
+                        </div>
                         <p id="total-plantes" class="mt-2 text-2xl font-bold text-[#C86D51]">0</p>
                     </article>
 
                     <article class="rounded-xl bg-white p-5 shadow-sm">
-                        <p class="text-sm font-bold text-[#1F2421]">Stock disponible</p>
+                        <div class="flex items-center gap-3">
+                            <span
+                                class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#eaf1f9] text-xl text-[#4c80b5]">
+                                ▤
+                            </span>
+
+                            <p class="text-sm font-bold text-[#1F2421]">
+                                Stock disponible
+                            </p>
+                        </div>
                         <p id="stock-disponible" class="mt-2 text-2xl font-bold text-[#C86D51]">0</p>
                     </article>
 
-                    <!-- <article class="rounded-xl bg-white p-5 shadow-sm">
-                        <p class="text-sm font-bold text-[#1F2421]">Stock faible</p>
-                        <p id="stock-faible" class="mt-2 text-2xl font-bold text-[#C86D51]">0</p>
-                    </article> -->
                     <article class="rounded-xl bg-white p-5 shadow-sm">
-                        <p class="text-sm font-bold text-[#1F2421]">Valeur totale du stock</p>
+                        <div class="flex items-center gap-3">
+                            <span
+                                class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#fff1df] text-xl text-[#d38a32]">
+                               ⚠
+                            </span>
+
+                            <p class="text-sm font-bold text-[#1F2421]">
+                                Stock faible
+                            </p>
+                        </div>
+                        <p id="stock-faible" class="mt-2 text-2xl font-bold text-[#C86D51]">0</p>
+                    </article>
+
+                    <article class="rounded-xl bg-white p-5 shadow-sm">
+                        <div class="flex items-center gap-3">
+                            <span
+                                class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f1ebfa] text-xl text-[#8967b8]">
+                                ◈
+                            </span>
+
+                            <p class="text-sm font-bold text-[#1F2421]">
+                                Valeur totale du stock
+                            </p>
+                        </div>
+
                         <p id="valeur-stock" class="mt-2 text-2xl font-bold text-[#C86D51]">
                             0 DH
                         </p>
@@ -166,17 +238,17 @@
                             Nom
                         </label>
 
-                        <input type="text" id="nom-plante" name="nom" placeholder="Ex : Menthe Verte" 
+                        <input type="text" id="nom-plante" name="nom" placeholder="Ex : Menthe Verte"
                             class="w-full rounded-lg border border-[#84A98C] px-4 py-3 outline-none focus:border-[#2D4F3E]">
-                            <!-- msg erreur -->
-                            <p id="erreur-nom" class="mt-1 hidden text-sm text-red-600"></p>
+                        <!-- msg erreur -->
+                        <p id="erreur-nom" class="mt-1 hidden text-sm text-red-600"></p>
                     </div>
                     <div>
                         <label for="categorie-plante" class="mb-2 block text-sm font-medium text-[#1F2421]">
                             Catégorie
                         </label>
 
-                        <select id="categorie-plante" name="category" 
+                        <select id="categorie-plante" name="category"
                             class="w-full rounded-lg border border-[#84A98C] bg-white px-4 py-3 outline-none focus:border-[#2D4F3E]">
                             <option value="">Choisir une catégorie</option>
                             <option value="interieur">Intérieur</option>
@@ -192,7 +264,7 @@
                             Exposition
                         </label>
 
-                        <select id="exposition-plante" name="exposition" 
+                        <select id="exposition-plante" name="exposition"
                             class="w-full rounded-lg border border-[#84A98C] bg-white px-4 py-3 outline-none focus:border-[#2D4F3E]">
                             <option value="">Choisir une exposition</option>
                             <option value="Soleil">Soleil</option>
@@ -209,10 +281,9 @@
                         </label>
 
                         <input type="number" id="quantite-plante" name="quantity" placeholder="Ex : 46" min="0" step="1"
-                            
                             class="w-full rounded-lg border border-[#84A98C] px-4 py-3 outline-none focus:border-[#2D4F3E]">
-                            <!-- msg erreur -->
-                            <p id="erreur-quantite" class="mt-1 hidden text-sm text-red-600"></p>
+                        <!-- msg erreur -->
+                        <p id="erreur-quantite" class="mt-1 hidden text-sm text-red-600"></p>
                     </div>
 
                     <div>
@@ -221,10 +292,9 @@
                         </label>
 
                         <input type="number" id="prix-plante" name="price" placeholder="Ex : 15" min="0" step="0.01"
-                            
                             class="w-full rounded-lg border border-[#84A98C] px-4 py-3 outline-none focus:border-[#2D4F3E]">
-                            <!-- msg erreur -->
-                            <p id="erreur-prix" class="mt-1 hidden text-sm text-red-600"></p>
+                        <!-- msg erreur -->
+                        <p id="erreur-prix" class="mt-1 hidden text-sm text-red-600"></p>
                     </div>
 
                     <div>
@@ -235,8 +305,8 @@
 
                         <input type="url" id="image-plante" name="image" placeholder="https://exemple.com/image.jpg"
                             class="w-full rounded-lg border border-[#84A98C] px-4 py-3 outline-none focus:border-[#2D4F3E]">
-                            <!-- msg erreur -->
-                            <p id="erreur-image" class="mt-1 hidden text-sm text-red-600"></p>
+                        <!-- msg erreur -->
+                        <p id="erreur-image" class="mt-1 hidden text-sm text-red-600"></p>
                     </div>
 
                 </div>
@@ -315,7 +385,7 @@
                         Quantité
                     </label>
 
-                    <input type="number" id="modification-quantite" min="0" 
+                    <input type="number" id="modification-quantite" min="0"
                         class="w-full rounded-lg border border-[#84A98C] px-4 py-3 outline-none">
                 </div>
 
@@ -325,7 +395,7 @@
                         Prix unitaire (DH)
                     </label>
 
-                    <input type="number" id="modification-prix" min="0" step="0.01" 
+                    <input type="number" id="modification-prix" min="0" step="0.01"
                         class="w-full rounded-lg border border-[#84A98C] px-4 py-3 outline-none">
                 </div>
 
@@ -335,7 +405,7 @@
                         Catégorie
                     </label>
 
-                    <select id="modification-categorie" 
+                    <select id="modification-categorie"
                         class="w-full rounded-lg border border-[#84A98C] bg-white px-4 py-3 outline-none">
 
                         <option value="">Choisir une catégorie</option>
@@ -365,7 +435,7 @@
         </section>
 
     </main>
-    
+
     <!-- ======= popup de confirmation de suppression ==================================== -->
     <div id="popup-supprimer" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
 
