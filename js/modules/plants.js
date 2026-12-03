@@ -1,7 +1,7 @@
 import { validerNom, validerCategorie, validerExposition, validerQuantite, validerPrix, validerUrlImg } from "../utils/validation.js";
 
 //============ ajout ==============================================================================
-export function ajouterPlante() {
+export function ajouterPlante(toutesLesPlantes, afficherPlantes) {
     // logique d'ajout
 
     // recuperer le bouton et le formulaire
@@ -47,7 +47,7 @@ export function ajouterPlante() {
             image: image
         }
 
-        toutesLesPlantes.push(nouveuxPlante);
+        toutesLesPlantes.unshift(nouveuxPlante);
         // console.log(toutesLesPlantes);
 
         // afficher l'actuale plantes
