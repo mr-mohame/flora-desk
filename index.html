@@ -13,9 +13,9 @@
     <script type="module" src="./js/main.js" defer></script>
 </head>
 
-<body class="min-h-screen bg-background text-text">
+<body class="min-h-screen bg-[#E5EFE3] text-text">
     <!-- header -->
-    <header class="w-full border-b border-[#f1f5f9] bg-[#F8F5F0]">
+    <header class="w-full border-b border-[#f1f5f9] bg-[#E5EFE3]">
         <div
             class="mx-auto flex max-w-7xl items-center justify-center gap-4 px-4 py-4 md:justify-between md:px-6 lg:px-8">
             <!-- logo -->
@@ -108,7 +108,7 @@
                         <div class="flex items-center gap-3">
                             <span
                                 class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#fff1df] text-xl text-[#d38a32]">
-                               ⚠
+                                ⚠
                             </span>
 
                             <p class="text-sm font-bold text-[#1F2421]">
@@ -142,72 +142,116 @@
         <!-- =============================== -->
 
         <!-- Section météo -->
-        <section id="meteo">
-            <h2 class="mb-4 text-xl font-bold text-[#2D4F3E]">
-                Meteo locale
-            </h2>
+        <section id="section-meteo" class="relative overflow-hidden rounded-2xl shadow-lg">
+            <!-- bg color -->
+            <div class="absolute inset-0 bg-gradient-to-r from-[#1F3D30]/95 via-[#1F3D30]/80 to-[#1F3D30]/40">
 
-            <article class="rounded-xl border border-[#84A98C4C] bg-white p-5 shadow-sm">
+            </div>
 
-                <!-- rechercher ville -->
-                <div class="flex flex-col gap-3 sm:flex-row">
-                    <input id="ville-recherche" type="text" placeholder="Entrez une ville..."
-                        class="w-full rounded-lg border border-[#84A98C] px-4 py-3 text-[#1F2421] outline-none" />
+            <div class="relative z-10 p-6 md:p-8">
+                <div class="mb-6">
+                    <span class="text-sm font-medium text-[#C5DDC9]">
+                        FloraDesk Weather
+                    </span>
 
-                    <button id="btn-recherche-meteo" type="button"
-                        class="rounded-lg bg-[#2D4F3E] px-5 py-3 font-medium text-white hover:bg-[#84A98C]">
+                    <h2 class="mt-2 text-2xl font-bold text-white">
+                        Météo de votre ville
+                    </h2>
+
+                    <p class="mt-2 max-w-md text-sm leading-relaxed text-white/70">
+                        Consultez les conditions météorologiques
+                        pour mieux prendre soin de vos plantes.
+                    </p>
+                </div>
+
+
+                <form id="form-meteo" class="flex max-w-xl flex-col gap-3 sm:flex-row">
+
+                    <input type="text" id="ville-meteo" placeholder="Ex : Nador, Taza, Rabat..."
+                        class="min-w-0 flex-1 rounded-xl border border-white/20 bg-white/95 px-4 py-3 text-[#1F2421] outline-none placeholder:text-gray-400">
+
+                    <button type="submit"
+                        class="rounded-xl bg-[#84A98C] px-6 py-3 font-semibold text-white transition hover:bg-[#6F9879]">
                         Rechercher
                     </button>
+
+                </form>
+
+                <!-- chargement de meteo -->
+                <div id="loading-meteo" class="mt-4 hidden text-sm text-white">
+                    Chargement de la météo...
                 </div>
 
-                <!-- chargement -->
-                <p id="meteo-chargement" class="mt-4 hidden text-sm text-[#1F2421]" role="status">
-                    Chargement de la meteo...
+                <!-- msg erreur -->
+                <p id="erreur-meteo" class="mt-4 hidden rounded-xl bg-red-500/20 p-3 text-sm text-white">
                 </p>
 
-                <!-- msg Erreur -->
-                <p id="meteo-erreur" class="mt-4 hidden text-sm text-[#C86D51]" role="alert">
+                <!-- resultat de meteo -->
+                <div id="resultat-meteo" class="relative hidden mt-6  overflow-hidden rounded-2xl shadow-lg">
 
-                </p>
-
-                <!-- resultats meteo -->
-                <div id="meteo-resultats" class="mt-6 hidden">
-                    <div class="flex flex-wrap items-center justify-between gap-4">
-                        <div>
-                            <p id="ville-meteo" class="font-semibold text-[#2D4F3E]"></p>
-
-                            <p id="description-meteo" class="font-sm text-[#1F2421]"></p>
-                        </div>
-
-                        <p id="temperateure" class="text-3xl font-bold text-[#C86D51]"></p>
-
+                    <!-- Background -->
+                    <div class="absolute inset-0">
+                        <img src="./assets/images/weather-bg.jpg" alt="" class="h-full w-full object-cover">
+                        <div class="absolute inset-0 bg-[#1F3D30]/80"></div>
                     </div>
 
-                    <!-- information de meteo -->
-                    <div class="mt-5 grid grid-cols-1 gap-4 border-t border-[#84A98C4C] pt-4 sm:grid-cols-2">
-                        <div>
-                            <p class="text-sm text-[#1F2421]">Vitesse du vent</p>
-                            <p id="vent" class="font-semibold text-[#2D4F3E]"></p>
+                    <div class="relative z-10 p-6 text-white">
+
+                        <!-- Ville et icône -->
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-white/70">
+                                    Météo actuelle
+                                </p>
+                                <h3 id="nom-ville-meteo" class="mt-2 text-xl font-bold">
+                                </h3>
+                            </div>
+
+                            <span id="icone-meteo" class="text-4xl">
+                                ☀️
+                            </span>
                         </div>
 
-                        <div>
-                            <p class="text-sm text-[#1F2421]">Precipitations</p>
-                            <p id="precipitations" class="font-semibold text-[#2D4F3E]"></p>
+                        <!-- Température -->
+                        <div class="my-8">
+                            <p id="temperature-meteo" class="text-6xl font-bold">
+                            </p>
+
+                            <p id="description-meteo" class="mt-2 text-sm text-white/80">
+                            </p>
                         </div>
-                    </div>
 
-                    <!-- Recommandation pour les plantes -->
-                    <div class="mt-5 rounded-lg bg-[#84a98c4c] p-4">
-                        <h3 class="font-semibold text-[#2D4F3E]">
-                            Recommandation pour les plantes
-                        </h3>
+                        <!-- Indicateurs -->
+                        <div class="grid grid-cols-2 gap-3">
 
-                        <p id="conseil-meteo" class="mt-2 text-sm text-[#1F2421]"></p>
+                            <div class="rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm">
+                                <p class="text-sm text-white/70">🌬️ Vent</p>
+                                <p id="vent-meteo" class="mt-2 text-xl font-bold">
+                                </p>
+                            </div>
+
+                            <div class="rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm">
+                                <p class="text-sm text-white/70">🌧️ Précipitations</p>
+                                <p id="precipitations-meteo" class="mt-2 text-xl font-bold">
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <!-- Conseil -->
+                        <div class="mt-4 rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm">
+                            <p class="text-sm font-bold">🌱 Conseil pour vos plantes</p>
+
+                            <p id="conseil-meteo" class="mt-2 text-sm leading-relaxed text-white/90">
+                            </p>
+                        </div>
 
                     </div>
                 </div>
-            </article>
+
+            </div>
         </section>
+
 
 
         <!-- Section de recherche filtre et tri -->
@@ -387,8 +431,8 @@
 
                     <input type="number" id="modification-quantite" min="0"
                         class="w-full rounded-lg border border-[#84A98C] px-4 py-3 outline-none">
-                        <!-- msg erreur -->
-                        <p id="erreur-modification-quantite" class="hidden text-sm text-red-600"></p>
+                    <!-- msg erreur -->
+                    <p id="erreur-modification-quantite" class="hidden text-sm text-red-600"></p>
                 </div>
 
                 <!-- Prix -->
@@ -399,8 +443,8 @@
 
                     <input type="number" id="modification-prix" min="0" step="0.01"
                         class="w-full rounded-lg border border-[#84A98C] px-4 py-3 outline-none">
-                        <!-- ms erreur -->
-                         <p id="erreur-modification-prix" class="hidden text-sm text-red-600"></p>
+                    <!-- ms erreur -->
+                    <p id="erreur-modification-prix" class="hidden text-sm text-red-600"></p>
                 </div>
 
                 <!-- Catégorie -->
@@ -419,7 +463,7 @@
                         <option value="succulente">Succulente</option>
                     </select>
                     <!-- msg erreur -->
-                     <p id="erreur-modification-categorie" class="hidden text-sm text-red-600"></p>
+                    <p id="erreur-modification-categorie" class="hidden text-sm text-red-600"></p>
                 </div>
 
                 <!-- Boutons -->
