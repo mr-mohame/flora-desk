@@ -1,11 +1,29 @@
+import {afficherPlantesStockFaible} from "../ui/afficherTableauDeBord.js"
 //affichage des cartes de plantes.
 export function creerCartePlante(plante) {
 
     //cree la carte 
 
     const carte = document.createElement("article");
+    console.log("Carte créée :", plante.name);
     carte.className = "w-full min-w-0 overflow-hidden rounded-xl bg-white shadow-sm";
     carte.dataset.id = plante.id;
+
+    const badgstock = document.createElement("span");
+    const planteTermines= afficherPlantesStockFaible([plante], "termine");
+    const planteFaible = afficherPlantesStockFaible([plante], "faible");
+
+    if(planteTermines.length > 0){
+        badgstock.textContent = "Stock termine";
+        badgstock.className = "rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700";
+    }else if(planteFaible.length > 0){
+        badgstock.textContent = "Stock faible";
+        badgstock.className = "rounded-full bg-orange-100 px-3 py-1 text-xs font-semibold text-orange-700";
+
+    }else{
+        badgstock.textContent = "Stock disponible";
+        badgstock.className= "rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700"
+    }
 
     // img
     const image = document.createElement("img");
@@ -32,6 +50,7 @@ export function creerCartePlante(plante) {
     const categorie = document.createElement("span");
     categorie.textContent = plante.category;
     categorie.className = "text-sm text-[#84A98C]";
+
 
     // informations sur les plante
     const details = document.createElement("div");
@@ -77,8 +96,9 @@ export function creerCartePlante(plante) {
     actions.append(boutonModifier, boutonSupprimer);
 
     // assembler la carte
-    contenu.append(nom, nomScientifique, categorie, details, actions);
+    contenu.append( badgstock, nom, nomScientifique, categorie, details, actions);
 
+    // carte.appendChild(badgstock);
     carte.append(image, contenu);
 
     return carte;

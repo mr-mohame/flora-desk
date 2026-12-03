@@ -1,5 +1,5 @@
 import { validerNom, validerCategorie, validerExposition, validerQuantite, validerPrix, validerUrlImg } from "../utils/validation.js";
-import {afficherNombreReferences, affichageStockDisponible, afficherValeurTotalStock }from "../ui/afficherTableauDeBord.js"
+import { afficherNombreReferences, affichageStockDisponible, afficherValeurTotalStock } from "../ui/afficherTableauDeBord.js"
 
 //============ ajout ==============================================================================
 export function ajouterPlante(toutesLesPlantes, afficherPlantes) {
@@ -27,13 +27,55 @@ export function ajouterPlante(toutesLesPlantes, afficherPlantes) {
         const prix = document.getElementById("prix-plante").value;
         const image = document.getElementById("image-plante").value;
 
-        // valider les donnees
-        if (!validerNom(nom) || !validerCategorie(categorie) ||
-            !validerExposition(exposition) || !validerQuantite(quantite) ||
-            !validerPrix(prix) || !validerUrlImg(image)) {
-            // console.log("invalides");
+        // ========valider les donnees===============================
+        // valider de nom
+        const erreurNom = document.getElementById("erreur-nom");
+        if (!validerNom(nom)) {
+            erreurNom.textContent = "Le nom doit contenir entre 3 et 60 caractères.";
+            erreurNom.classList.remove("hidden");
             return;
         }
+        erreurNom.classList.add("hidden");
+        // valider de categorie
+        const erreurCategorie = document.getElementById("erreur-categorie")
+        if(!validerCategorie(categorie)){
+            erreurCategorie.textContent = "Choisie un categorie";
+            erreurCategorie.classList.remove("hidden");
+            return;
+        }
+        erreurCategorie.classList.add("hidden");
+        // valider de exposition
+        const erreurExposition = document.getElementById("erreur-exposition")
+        if(!validerExposition(exposition)){
+            erreurExposition.textContent = "Choisie un exposition";
+            erreurExposition.classList.remove("hidden");
+            return;
+        }
+        erreurExposition.classList.add("hidden");
+        // valider de quantite
+        const erreurQuantite = document.getElementById("erreur-quantite")
+        if(!validerQuantite(quantite)){
+            erreurQuantite.textContent = "Enter la quantite";
+            erreurQuantite.classList.remove("hidden");
+            return;
+        }
+        erreurQuantite.classList.add("hidden");
+        // valider de prix
+        const erreurPrix = document.getElementById("erreur-prix")
+        if(!validerPrix(prix)){
+            erreurPrix.textContent = "Enter le prix";
+            erreurPrix.classList.remove("hidden");
+            return;
+        }
+        erreurPrix.classList.add("hidden");
+        // valider de prix
+        const erreurImage = document.getElementById("erreur-image")
+        if(!validerUrlImg(image)){
+            erreurImage.textContent = "ajouter image";
+            erreurImage.classList.remove("hidden");
+            return;
+        }
+        erreurImage.classList.add("hidden");
 
         // ajouter la plante au tablaeux
         const nouveuxPlante = {

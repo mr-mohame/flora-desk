@@ -1,11 +1,6 @@
 //affichage des statistiques.
 //calcul des statistiques.
 
-// export function afficherNombreReferences(toutesLesPlantes){
-
-//     const totalPlantes = document.getElementById("total-plantes")
-//     totalPlantes.textContent = toutesLesPlantes.length
-// }
 
 export function afficherNombreReferences(toutesLesPlantes) {
 
@@ -36,4 +31,21 @@ export function afficherValeurTotalStock(toutesLesPlantes) {
 }
 
 // calcule le stock faible
-// export function affichage
+
+export function afficherPlantesStockFaible(toutesLesPlantes, statut){
+    return toutesLesPlantes.filter(plante => {
+        if (statut === "termine") {
+            return plante.quantity === 0;
+        }
+
+        if(statut === "faible"){
+            return plante.quantity > 0 && plante.quantity <= 5; 
+        }
+
+        if(statut === "disponible"){
+            return plante.quantity > 5;
+        }
+        return false;
+    })
+
+}
