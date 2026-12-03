@@ -167,10 +167,10 @@
 
                 <form id="form-meteo" class="flex max-w-xl flex-col gap-3 sm:flex-row">
 
-                    <input type="text" id="ville-meteo" placeholder="Ex : Nador, Taza, Rabat..."
+                    <input type="text" id="input-ville-meteo" placeholder="Ex : Nador, Taza, Rabat..."
                         class="min-w-0 flex-1 rounded-xl border border-white/20 bg-white/95 px-4 py-3 text-[#1F2421] outline-none placeholder:text-gray-400">
 
-                    <button type="submit"
+                    <button type="submit" id="btn-rechercher"
                         class="rounded-xl bg-[#84A98C] px-6 py-3 font-semibold text-white transition hover:bg-[#6F9879]">
                         Rechercher
                     </button>
@@ -178,7 +178,7 @@
                 </form>
 
                 <!-- chargement de meteo -->
-                <div id="loading-meteo" class="mt-4 hidden text-sm text-white">
+                <div id="chargement-meteo" class="mt-4 hidden text-sm text-white">
                     Chargement de la météo...
                 </div>
 
@@ -186,15 +186,19 @@
                 <p id="erreur-meteo" class="mt-4 hidden rounded-xl bg-red-500/20 p-3 text-sm text-white">
                 </p>
 
+                <!-- btn reessayer -->
+                <button id="btn-reessayer" type="button"
+                    class="hidden block mx-auto rounded-lg bg-blue-600 px-5 py-3 font-medium text-white hover:bg-blue-700 cursor-pointer">
+                    Reessayer
+                </button>
+
                 <!-- resultat de meteo -->
                 <div id="resultat-meteo" class="relative hidden mt-6  overflow-hidden rounded-2xl shadow-lg">
 
-                    <!-- Background -->
-                    <div class="absolute inset-0">
-                        <img src="./assets/images/weather-bg.jpg" alt="" class="h-full w-full object-cover">
-                        <div class="absolute inset-0 bg-[#1F3D30]/80"></div>
-                    </div>
+                    <!-- bg color -->
+                    <div class="absolute inset-0 bg-[#1F3D30]/80">
 
+                    </div>
                     <div class="relative z-10 p-6 text-white">
 
                         <!-- Ville et icône -->
