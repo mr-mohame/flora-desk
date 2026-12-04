@@ -1,8 +1,8 @@
 import { afficherPlantes } from "./ui/afficherPlantes.js";
 import { chargerPlantes } from './api/plantsApi.js';
 import { afficherNombreReferences, affichageStockDisponible, afficherValeurTotalStock, afficherStockFaible } from "./ui/afficherTableauDeBord.js";
-import {ajouterPlante, modifierPlante, supprimerPlante} from './modules/plants.js';
-import {initialiserMeteo} from '../js/modules/weather.js';
+import { ajouterPlante, modifierPlante, supprimerPlante } from './modules/plants.js';
+import { initialiserMeteo } from '../js/modules/weather.js';
 import { recherchePlante } from './modules/search.js'
 import { filterParCategorie } from './modules/filters.js'
 import { triParPlante } from './modules/tri.js'
@@ -10,8 +10,17 @@ import { triParPlante } from './modules/tri.js'
 let toutesLesPlantes = [];
 // charge les plantes 
 
-async function initialPlantes(){
-    try{
+// chargement ...
+const chargementPlants = document.getElementById("chargement-plantes")
+
+async function initialPlantes() {
+    chargementPlants.classList.remove("hidden");
+        chargementPlants.classList.add("flex");
+    try {
+        
+        // fait time pour afficher le chargement 
+        await new Promise(resolve => setTimeout(resolve, 200));
+
         toutesLesPlantes = await chargerPlantes();
 
         afficherPlantes(toutesLesPlantes);
@@ -23,7 +32,7 @@ async function initialPlantes(){
         afficherValeurTotalStock(toutesLesPlantes)
 
         afficherStockFaible(toutesLesPlantes)
-        
+
         initialiserMeteo();
 
         recherchePlante(toutesLesPlantes)
@@ -37,11 +46,14 @@ async function initialPlantes(){
         modifierPlante(toutesLesPlantes, afficherPlantes)
 
         supprimerPlante(toutesLesPlantes, afficherPlantes)
-    }catch(erreur){
+    } catch (erreur) {
         console.log(erreur);
-        
+
+    }finally {
+        chargementPlants.classList.add("hidden")
+        chargementPlants.classList.remove("flex")
     }
-    
+
 }
 
 
