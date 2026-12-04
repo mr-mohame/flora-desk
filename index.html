@@ -411,12 +411,54 @@
                     Chargement des plantes...
                 </p>
             </div>
-            <!-- Liste des plantes -->
+            <!-- msg d'erreur -->
+            <div id="message-erreur" class="hidden text-center">
+                <p id="texte-erreur-plantes" class="font-bold text-[#2D4F3E] mt-3"></p>
+                <button id="btn-reessayer-plantes"
+                    class="mx-auto mt-5 block rounded-xl bg-[#2D4F3E] px-6 py-3 font-semibold text-white hover:bg-[#243F32]">
+                    Réessayer
+                </button>
+
+            </div>
+
+            <!-- msg empty plante -->
+            <div id="empty-plantes" class="hidden rounded-2xl bg-[#E8F0E7] px-6 py-10 text-center">
+                <h3 class="mt-3 font-bold text-[#2D4F3E]">
+                    Aucune plante disponible
+                </h3>
+                <p class="mt-2 text-sm text-gray-500">
+                    Aucune plante n'est enregistrée pour le moment.
+                </p>
+            </div>
+
+            <!-- msg empty recherche -->
+            <div id="empty-recherche" class=" rounded-2xl bg-[#E8F0E7] px-6 py-10 text-center">
+                <h3 class="mt-3 font-bold text-[#2D4F3E]">
+                    Aucun résultat trouvé
+                </h3>
+                <p class="mt-2 text-sm text-gray-500">
+                    Essayez avec un autre nom de plante.
+                </p>
+            </div>
+
+            <!-- empty filtrage -->
+            <div id="empty-filtrage" class="hidden rounded-2xl bg-[#E8F0E7] px-6 py-10 text-center">
+                <h3 class="mt-3 font-bold text-[#2D4F3E]">
+                    Aucune plante dans cette catégorie
+                </h3>
+
+                <p class="mt-2 text-sm text-gray-500">
+                    Essayez une autre catégorie.
+                </p>
+            </div>
+
+            <!-- liste des plantes -->
             <div id="liste-plantes"
                 class="mx-auto grid w-full max-w-none grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-                <!-- Cartes generes par JavaScript -->
+                <!-- cartes generes par JavaScript -->
             </div>
         </section>
+
         <!-- ================================================================================================== -->
         <!-- Formulaire de modification -->
         <section id="section-modification"

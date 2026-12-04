@@ -5,7 +5,7 @@ export function creerCartePlante(plante) {
     //cree la carte 
 
     const carte = document.createElement("article");
-    console.log("Carte créée :", plante.name);
+    // console.log("Carte créée :", plante.name);
     carte.className = "w-full min-w-0 overflow-hidden rounded-xl bg-white shadow-sm";
     carte.dataset.id = plante.id;
 
