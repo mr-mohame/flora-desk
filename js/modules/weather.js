@@ -17,8 +17,12 @@ const precipitationsMeteo = document.getElementById("precipitations-meteo");
 const conseilMeteo = document.getElementById("conseil-meteo");
 const btnReessayer = document.getElementById("btn-reessayer");
 
+
+
 // pour enregister la dernier recherch 
 let dernierRechercher = "";
+
+
 export function initialiserMeteo() {
     formMeteo.addEventListener("submit", async function (event) {
         event.preventDefault();
