@@ -88,7 +88,9 @@ export function initialiserMeteo() {
         } catch (error) {
             gestionErreur(error, erreurMeteo)
 
-            btnReessayer.classList.remove("hidden");
+            if (error instanceof TypeError) {
+                btnReessayer.classList.remove("hidden");
+            }
 
         } finally {
             chargementMeteo.classList.add("hidden");

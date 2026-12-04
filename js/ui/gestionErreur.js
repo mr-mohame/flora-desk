@@ -18,7 +18,13 @@ export function gestionErreur(erreur, msgErreur) {
 
     // Afficher le message d'erreur
     const texte = msgErreur.querySelector("#texte-erreur-plantes");
-    texte.textContent = message;
+    
+    // affiche msg d'erreur
+    if (texte) {
+        texte.textContent = message;
+    } else {
+        msgErreur.textContent = message;
+    }
 
     // Afficher la zone d'erreur
     msgErreur.classList.remove("hidden");
