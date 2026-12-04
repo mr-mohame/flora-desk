@@ -1,6 +1,7 @@
 //gestion de la météo.
 import { rechercherVille, obtenirMeteo } from '../api/weatherApi.js'
 import { obtenirConseilMeteo, obtenirDescriptionMeteo } from '../utils/helpers.js';
+import { gestionErreur } from '../ui/gestionErreur.js';
 
 const formMeteo = document.getElementById("form-meteo");
 const inputVille = document.getElementById("input-ville-meteo");
@@ -85,9 +86,7 @@ export function initialiserMeteo() {
             conseilMeteo.textContent = obtenirConseilMeteo(donnees);
             resultatMeteo.classList.remove("hidden");
         } catch (error) {
-
-            erreurMeteo.textContent = error.message;
-            erreurMeteo.classList.remove("hidden");
+            gestionErreur(error, erreurMeteo)
 
             btnReessayer.classList.remove("hidden");
 

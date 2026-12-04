@@ -1,1 +1,0 @@
-//messages de succès et d'erreur.

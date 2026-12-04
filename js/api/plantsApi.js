@@ -3,16 +3,18 @@ export async function chargerPlantes() {
         const response = await fetch("./data/plants.json");
 
         if (!response.ok) {
-            throw new Error("Erreur lors du chargement des plantes");
+            const erreur = new Error("Erreur lors du chargement des plantes");
+            erreur.status = response.status;
+            throw erreur;
         }
 
         const donnees = await response.json();
 
         return donnees.plants;
 
-    
+
     } catch (erreur) {
-        console.error(erreur);
+        throw erreur;
     }
 
 }
