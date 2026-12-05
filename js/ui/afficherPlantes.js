@@ -106,17 +106,22 @@ export function creerCartePlante(plante) {
 }
 
 // fonction qui afficher la carte de recette 
-export function afficherPlantes(plantes) {
+let limiteAffichage = 12;
+export function afficherPlantes(plantes, nouveuxPlante = false) {
 
     // recuperer le conteneur des carte 
     const liste = document.getElementById("liste-plantes");
 
-    // vider le conteneur avnat ajouter les carte 
+    // augmenter le nomber de plantes
+    if(nouveuxPlante){
+        limiteAffichage ++;
+    }
 
+    // vider le conteneur avnat ajouter les carte 
     liste.replaceChildren();
 
     // parcourir le tableau
-    plantes.forEach(plante => {
+    plantes.slice(0, limiteAffichage).forEach(plante => {
         // cree une carte pour chaque plante
         const carte = creerCartePlante(plante);
 

@@ -102,7 +102,7 @@ export function ajouterPlante(toutesLesPlantes, afficherPlantes) {
         afficherStockFaible(toutesLesPlantes)
 
         // afficher l'actuale plantes
-        afficherPlantes(toutesLesPlantes);
+        afficherPlantes(toutesLesPlantes, true);
 
         // Vider les champs du formulaire
         formulaire.reset();
