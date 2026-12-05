@@ -156,7 +156,7 @@ Ouvrir le fichier `index.html` avec Live Server dans Visual Studio Code.
 
 ### 8. Présentation du projet
 
-Découvrez la présentation complète de FloraDesk : [Voir la présentation de FloraDesk](https://acesse.one/ojjvg7e)
+Découvrez la présentation complète de FloraDesk : [Voir la présentation de FloraDesk](https://canva.link/k0u4zwc62c0a95a)
 
 ## 9. Live Demo
 
