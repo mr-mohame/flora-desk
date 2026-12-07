@@ -3,10 +3,8 @@ import { chargerPlantes } from './api/plantsApi.js';
 import { afficherNombreReferences, affichageStockDisponible, afficherValeurTotalStock, afficherStockFaible } from "./ui/afficherTableauDeBord.js";
 import { ajouterPlante, modifierPlante, supprimerPlante } from './modules/plants.js';
 import { initialiserMeteo } from '../js/modules/weather.js';
-import { recherchePlante } from './modules/search.js'
-import { filterParCategorie } from './modules/filters.js'
-import { triParPlante } from './modules/tri.js'
 import { gestionErreur } from "./ui/gestionErreur.js";
+import {rechercheFeltrageTri} from './ui/recherchFiltrageTri.js';
 // Tableau qui contient toutes les plantes
 let toutesLesPlantes = [];
 
@@ -64,11 +62,7 @@ async function initialPlantes() {
 
         initialiserMeteo();
 
-        recherchePlante(toutesLesPlantes)
-
-        filterParCategorie(toutesLesPlantes)
-
-        triParPlante(toutesLesPlantes)
+        rechercheFeltrageTri(toutesLesPlantes);
 
         ajouterPlante(toutesLesPlantes, afficherPlantes);
 
