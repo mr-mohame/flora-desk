@@ -35,17 +35,13 @@
     <main class="mx-auto max-w-7xl space-y-8 px-4 py-6 md:px-6 lg:px-8">
 
         <section class="relative isolate overflow-hidden rounded-3xl bg-[#244b35] shadow-lg">
-            <img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=1600&auto=format&fit=crop&q=85"
-                alt="Collection de plantes vertes dans un intérieur lumineux"
-                class="absolute inset-0 -z-20 h-full w-full object-cover" loading="lazy">
-
-            <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#183925]/95 via-[#183925]/75 to-[#183925]/20">
+            <div class="absolute inset-0 -z-10 bg-[#183925]">
             </div>
 
-            <div class="grid min-h-[250px] items-center gap-6 p-6 sm:p-9 lg:grid-cols-[1.3fr_.7fr] lg:p-12">
+            <div class="grid min-h-[250px] items-center gap-6 p-6 sm:p-9 lg:grid-cols-2 lg:p-12">
                 <div class="max-w-2xl">
                     <span
-                        class="inline-flex rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wide text-[#e1f0e3]">
+                        class="inline-flex rounded-full border border-[#FFFFFF4D] bg-[#FFFFFF1A] px-3 py-1 text-xs font-semibold tracking-wide text-[#e1f0e3]">
                         VOTRE ESPACE BOTANIQUE
                     </span>
 
@@ -53,13 +49,13 @@
                         Prenez soin de votre pépinière.
                     </h1>
 
-                    <p class="mt-3 max-w-xl text-sm leading-6 text-white/85 sm:text-base">
+                    <p class="mt-3 max-w-xl text-sm leading-6 text-[#FFFFFFD9] sm:text-base">
                         Suivez vos plantes, surveillez votre stock et gardez toutes vos informations au même endroit.
                     </p>
 
                     <a href="#gestion-plantes"
                         class="mt-6 inline-flex items-center rounded-lg bg-white px-5 py-3 text-sm font-bold text-[#244b35] shadow-sm transition hover:bg-[#eaf3ec]">
-                        Gérer mes plantes <span class="ml-2">→</span>
+                        Gérer mes plantes 
                     </a>
                 </div>
         </section>
@@ -144,7 +140,7 @@
         <!-- Section météo -->
         <section id="section-meteo" class="relative overflow-hidden rounded-2xl shadow-lg">
             <!-- bg color -->
-            <div class="absolute inset-0 bg-gradient-to-r from-[#1F3D30]/95 via-[#1F3D30]/80 to-[#1F3D30]/40">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#1F3D30] to-[#567c6c]">
 
             </div>
 
@@ -158,7 +154,7 @@
                         Météo de votre ville
                     </h2>
 
-                    <p class="mt-2 max-w-md text-sm leading-relaxed text-white/70">
+                    <p class="mt-2 max-w-md text-sm leading-relaxed text-[#FFFFFFB3]">
                         Consultez les conditions météorologiques
                         pour mieux prendre soin de vos plantes.
                     </p>
@@ -168,7 +164,7 @@
                 <form id="form-meteo" class="flex max-w-xl flex-col gap-3 sm:flex-row">
 
                     <input type="text" id="input-ville-meteo" placeholder="Ex : Nador, Taza, Rabat..."
-                        class="min-w-0 flex-1 rounded-xl border border-white/20 bg-white/95 px-4 py-3 text-[#1F2421] outline-none placeholder:text-gray-400">
+                        class="min-w-0 flex-1 rounded-xl border border-[#FFFFFF33] bg-[#FFFFFFF2] px-4 py-3 text-[#1F2421] outline-none placeholder:text-gray-400">
 
                     <button type="submit" id="btn-rechercher"
                         class="rounded-xl bg-[#84A98C] px-6 py-3 font-semibold text-white transition hover:bg-[#6F9879]">
@@ -196,7 +192,7 @@
                 <div id="resultat-meteo" class="relative hidden mt-6  overflow-hidden rounded-2xl shadow-lg">
 
                     <!-- bg color -->
-                    <div class="absolute inset-0 bg-[#1F3D30]/80">
+                    <div class="absolute inset-0 bg-[#1F3D30CC]">
 
                     </div>
                     <div class="relative z-10 p-6 text-white">
@@ -204,7 +200,7 @@
                         <!-- Ville et icône -->
                         <div class="flex items-center justify-between">
                             <div>
-                                <p class="text-xs uppercase tracking-widest text-white/70">
+                                <p class="text-xs uppercase tracking-widest text-[#FFFFFFB3]">
                                     Météo actuelle
                                 </p>
                                 <h3 id="nom-ville-meteo" class="mt-2 text-xl font-bold">
@@ -221,20 +217,20 @@
                             <p id="temperature-meteo" class="text-6xl font-bold">
                             </p>
 
-                            <p id="description-meteo" class="mt-2 text-sm text-white/80">
+                            <p id="description-meteo" class="mt-2 text-sm text-[#FFFFFFCC]">
                             </p>
                         </div>
 
                         <!-- Indicateurs -->
                         <div class="grid grid-cols-2 gap-3">
 
-                            <div class="rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm">
+                            <div class="rounded-xl border border-[#FFFFFF33] bg-[#FFFFFF1A] p-4">
                                 <p class="text-sm text-white/70">🌬️ Vent</p>
                                 <p id="vent-meteo" class="mt-2 text-xl font-bold">
                                 </p>
                             </div>
 
-                            <div class="rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm">
+                            <div class="rounded-xl border border-white/20 bg-white/10 p-4">
                                 <p class="text-sm text-white/70">🌧️ Précipitations</p>
                                 <p id="precipitations-meteo" class="mt-2 text-xl font-bold">
                                 </p>
@@ -243,10 +239,10 @@
                         </div>
 
                         <!-- Conseil -->
-                        <div class="mt-4 rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm">
+                        <div class="mt-4 rounded-xl border border-[#FFFFFF33] bg-[#FFFFFF1A] p-4 ">
                             <p class="text-sm font-bold">🌱 Conseil pour vos plantes</p>
 
-                            <p id="conseil-meteo" class="mt-2 text-sm leading-relaxed text-white/90">
+                            <p id="conseil-meteo" class="mt-2 text-sm leading-relaxed text-[#FFFFFFE6]">
                             </p>
                         </div>
 
@@ -457,10 +453,10 @@
         <!-- ================================================================================================== -->
         <!-- Formulaire de modification -->
         <section id="section-modification"
-            class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+            class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#00000080] p-4">
 
             <form id="form-modification"
-                class="mx-auto w-full max-w-2xl space-y-5 rounded-xl border border-[#84A98C]/40 bg-white p-5 shadow-sm md:p-7">
+                class="mx-auto w-full max-w-2xl space-y-5 rounded-xl border border-[#84A98C66] bg-white p-5 shadow-sm md:p-7">
 
                 <!-- Titre -->
                 <div class="space-y-1">
@@ -536,7 +532,7 @@
     </main>
 
     <!-- ======= popup de confirmation de suppression ==================================== -->
-    <div id="popup-supprimer" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+    <div id="popup-supprimer" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#00000080] p-4">
 
         <div class="w-full max-w-md rounded-xl bg-white p-6 text-center shadow-xl">
 
