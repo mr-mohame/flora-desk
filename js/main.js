@@ -9,6 +9,7 @@ import { triParPlante } from './modules/tri.js'
 import { gestionErreur } from "./ui/gestionErreur.js";
 // Tableau qui contient toutes les plantes
 let toutesLesPlantes = [];
+
 // charge les plantes 
 
 // chargement ...
@@ -37,6 +38,9 @@ async function initialPlantes() {
         await new Promise(resolve => setTimeout(resolve, 200));
 
         toutesLesPlantes = await chargerPlantes();
+        
+        // pour affiche le data sur console 
+        window.toutesLesPlantes = toutesLesPlantes;
 
         btnReessayerPlantes.classList.add("hidden");
 
