@@ -37,9 +37,6 @@ async function initialPlantes() {
 
         toutesLesPlantes = await chargerPlantes();
         
-        // pour affiche le data sur console 
-        window.toutesLesPlantes = toutesLesPlantes;
-
         btnReessayerPlantes.classList.add("hidden");
 
         if (toutesLesPlantes.length === 0) {
@@ -89,3 +86,4 @@ btnReessayerPlantes.addEventListener("click", function () {
 
 
 initialPlantes();
+
