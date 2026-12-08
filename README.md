@@ -50,22 +50,20 @@ flora-desk/
 ├── js/
 │   ├── api/
 │   │   ├── plantsApi.js
-│   │   └── weatherApi.js
+│   │   └── apiMeteo.js
 │   │
 │   ├── modules/
-│   │   ├── filters.js
 │   │   ├── plants.js
-│   │   ├── search.js
-│   │   ├── tri.js
-│   │   └── weather.js
+│   │   └── meteo.js
 │   │
 │   ├── ui/
 │   │   ├── afficherPlantes.js
 │   │   ├── afficherTableauDeBord.js
-│   │   └── gestionErreur.js
+│   │   ├── gestionErreur.js
+│   │   └── recherchFiltrageTri.js
 │   │
 │   ├── utils/
-│   │   ├── helpers.js
+│   │   ├── outils.js
 │   │   └── validation.js
 │   │
 │   └── main.js
@@ -93,7 +91,7 @@ flora-desk/
 
 ### Ajouter des plantes
 
-![Capture d'ajouter des plantes](./assets/img/gestion-plantes.png)
+![Capture d'ajouter des plantes](./assets/img/ajouter-plante.png)
 
 ### Gestion des plantes
 

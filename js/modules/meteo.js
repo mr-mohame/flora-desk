@@ -1,6 +1,6 @@
 //gestion de la météo.
-import { rechercherVille, obtenirMeteo } from '../api/weatherApi.js'
-import { obtenirConseilMeteo, obtenirDescriptionMeteo } from '../utils/helpers.js';
+import { rechercherVille, obtenirMeteo } from '../api/apiMeteo.js'
+import { obtenirConseilMeteo, obtenirDescriptionMeteo } from '../utils/outils.js';
 import { gestionErreur } from '../ui/gestionErreur.js';
 
 const formMeteo = document.getElementById("form-meteo");
