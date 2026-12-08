@@ -2,7 +2,7 @@ import { afficherPlantes } from "./ui/afficherPlantes.js";
 import { chargerPlantes } from './api/plantsApi.js';
 import { afficherNombreReferences, affichageStockDisponible, afficherValeurTotalStock, afficherStockFaible } from "./ui/afficherTableauDeBord.js";
 import { ajouterPlante, modifierPlante, supprimerPlante } from './modules/plants.js';
-import { initialiserMeteo } from '../js/modules/weather.js';
+import { initialiserMeteo } from './modules/meteo.js';
 import { gestionErreur } from "./ui/gestionErreur.js";
 import {rechercheFeltrageTri} from './ui/recherchFiltrageTri.js';
 // Tableau qui contient toutes les plantes
