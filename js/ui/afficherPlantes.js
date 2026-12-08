@@ -6,7 +6,7 @@ export function creerCartePlante(plante) {
 
     const carte = document.createElement("article");
     // console.log("Carte créée :", plante.name);
-    carte.className = "w-full min-w-0 overflow-hidden rounded-xl bg-white shadow-sm";
+    carte.className = "carte w-full min-w-0 overflow-hidden rounded-xl bg-white shadow-sm";
     carte.dataset.id = plante.id;
 
     const badgstock = document.createElement("span");
@@ -39,41 +39,41 @@ export function creerCartePlante(plante) {
     // nom de la plante
     const nom = document.createElement("h3");
     nom.textContent = plante.name;
-    nom.className = "text-lg font-bold text-[#2D4F3E]";
+    nom.className = "carte-name text-lg font-bold text-[#2D4F3E]";
 
     // nom scientifique
     const nomScientifique = document.createElement("p");
     nomScientifique.textContent = plante.scientificName;
-    nomScientifique.className = "text-sm italic text-gray-500";
+    nomScientifique.className = "carte-scientificName text-sm italic text-gray-500";
 
     // categorie
     const categorie = document.createElement("span");
     categorie.textContent = plante.category;
-    categorie.className = "text-sm text-[#84A98C]";
+    categorie.className = "carte-category text-sm text-[#84A98C]";
 
 
     // informations sur les plante
     const details = document.createElement("div");
-    details.className = "space-y-2 border-t pt-3";
+    details.className = "details space-y-2 border-t pt-3";
 
     // exposition
     const exposition = document.createElement("p");
-    exposition.className = "flex justify-between text-sm";
+    exposition.className = "carte-exposition flex justify-between text-sm";
     exposition.textContent = "Exposition : " + plante.exposition;
 
     // arrosage
     const arrosage = document.createElement("p");
-    arrosage.className = "flex justify-between text-sm";
+    arrosage.className = "carte-arrosage flex justify-between text-sm";
     arrosage.textContent = "Arrosage : " + plante.watering;
 
     // quantité
     const quantite = document.createElement("p");
-    quantite.className = "flex justify-between text-sm font-semibold text-[#2D4F3E]";
+    quantite.className = "carte-quantity flex justify-between text-sm font-semibold text-[#2D4F3E]";
     quantite.textContent = "Quantité : " + plante.quantity;
 
     // prix
     const prix = document.createElement("p");
-    prix.className = "flex justify-between text-sm font-semibold text-[#2D4F3E]";
+    prix.className = "card-price flex justify-between text-sm font-semibold text-[#2D4F3E]";
     prix.textContent = "Prix unitaire : " + plante.price + " DH";
 
     // Ajouter les informations
@@ -81,17 +81,17 @@ export function creerCartePlante(plante) {
 
     // boutons
     const actions = document.createElement("div");
-    actions.className = "flex gap-2";
+    actions.className = "actions flex gap-2";
 
     const boutonModifier = document.createElement("button");
     boutonModifier.type = "button";
     boutonModifier.textContent = "Modifier";
-    boutonModifier.className = "flex-1 rounded-lg border border-[#2D4F3E] py-2 text-sm text-[#2D4F3E] hover:bg-gray-300 cursor-pointer";
+    boutonModifier.className = "btn-modifier flex-1 rounded-lg border border-[#2D4F3E] py-2 text-sm text-[#2D4F3E] hover:bg-gray-300 cursor-pointer";
 
     const boutonSupprimer = document.createElement("button");
     boutonSupprimer.type = "button";
     boutonSupprimer.textContent = "Supprimer";
-    boutonSupprimer.className = "flex-1 rounded-lg bg-[#C86D51] py-2 text-sm text-white cursor-pointer";
+    boutonSupprimer.className = "btn-supprimer flex-1 rounded-lg bg-[#C86D51] py-2 text-sm text-white cursor-pointer";
 
     actions.append(boutonModifier, boutonSupprimer);
 
