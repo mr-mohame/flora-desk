@@ -87,3 +87,44 @@ btnReessayerPlantes.addEventListener("click", function () {
 
 initialPlantes();
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Applique une remise de 20 % à toutes les plantes dans un NOUVEAU tableau
+
+
+let newArray =[];
+function remise(toutesLesPlantes){
+    // const carte = document.querySelector(".carte")
+    // const prix = document.querySelector(".card-price");
+
+    toutesLesPlantes.forEach(pr =>{
+        return pr.price * 0.02
+    })
+    newArray.push(toutesLesPlantes);
+    
+}

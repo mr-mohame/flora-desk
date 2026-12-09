@@ -29,7 +29,7 @@ export function creerCartePlante(plante) {
     const image = document.createElement("img");
     image.src = plante.image;
     image.alt = plante.name;
-    image.className = "block h-48 w-full object-cover"
+    image.className = "carte-img block h-48 w-full object-cover"
     image.loading = "lazy"
 
     // contenu de la carte
